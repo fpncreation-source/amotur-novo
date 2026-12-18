@@ -1,80 +1,36 @@
-# Site AMOTUR — área do associado + notícias
+# Site AMOTUR (amotur-novo)
 
-Site da Associação de Turismo de Amontada no mesmo padrão visual de amo.tur.br
-(paleta navy/areia, tipografia Outfit + DM Sans), com:
+Site público da Associação de Turismo de Amontada, no padrão visual de amo.tur.br,
+**integrado ao sistema de gestão (amoturapp — app.amo.tur.br, repositório `Amotur-gestao`)**.
+É um site estático: não tem servidor próprio nem banco próprio — lê tudo do mesmo Supabase do sistema.
 
-- **Página inicial**: hero, associados (carrossel alimentado pelo sistema de gestão), valores, objetivos estratégicos, últimas notícias e chamada "Associe-se".
-- **Notícias** (`/noticias`): listagem com filtro por categoria, busca e paginação; página de cada notícia (`/noticias/<slug>`) com compartilhamento.
-- **Associados** (`/associados`): diretório público, puxado do sistema de gestão.
-- **Área do associado** (`/area-do-associado`): login e painel com situação cadastral, mensalidades (PIX copia-e-cola e boleto), eventos com inscrição, documentos, atualização de dados de contato e carteirinha digital imprimível.
-- **Painel editorial** (`/admin`): criar, editar, publicar/despublicar, destacar e excluir notícias, com envio de imagem de capa.
+| No site | Vem de (no sistema de gestão) |
+|---|---|
+| Diretório de associados e carrossel da página inicial | **Associados** — ativos, com nome fantasia e "Exibir no site" marcado (logo opcional) |
+| Notícias (página inicial, `/noticias`, `/noticias/<slug>`) | **Notícias** — criadas, editadas e publicadas pela diretoria/secretaria |
+| Contatos (rodapé, seção Contato, Instagram do topo) | **Configurações → Contatos exibidos no site** |
+| Nº de associados ativos | contagem de CPFs/CNPJs ativos |
+| "Associe-se" | página pública de filiação do sistema (`app.amo.tur.br/filiacao`) |
+| Área do associado | mesmo login (CPF/CNPJ + senha): situação, mensalidades com Pix/boleto, agenda de ações, dados, carteirinha |
 
-## Rodar
+## Segurança
+O site usa a chave **pública** do Supabase. O que um visitante pode ler é definido pelas regras do banco:
+- `noticias`: só as publicadas;
+- `site_associados()`: só nome fantasia, segmento, localidade, site, Instagram e logo de associados ativos;
+- `site_config()`: só os contatos públicos.
 
-Requer Node.js 18+.
+Na área do associado valem as mesmas regras do sistema: cada associado vê apenas os próprios dados.
+O banco é alterado pelos scripts em `Amotur-gestao/sql/`.
 
-```bash
-npm install
-cp .env.example .env              # ajuste os valores
-npm run hash-senha -- "senha-forte-do-editor"   # cole o resultado em ADMIN_PASSWORD_HASH
-npm start                          # http://localhost:3000
-```
-
-Modo demonstração (`GESTAO_ADAPTER=demo`): entre na área do associado com
-`demo@amotur.com.br` / `amotur2026`. Os dados são fictícios (`server/data/demo-gestao.json`).
-
-## Integração com o sistema de gestão de associações
-
-Toda a comunicação passa por um **adaptador** em `server/adapters/`. O contrato
-(métodos e formatos) está em `server/adapters/contrato.md`.
-
-1. Se o sistema tiver API REST, use `GESTAO_ADAPTER=rest`, preencha `GESTAO_API_URL`
-   e `GESTAO_API_TOKEN`, e ajuste os blocos `MAPEAR` de `rest.js` para as rotas e
-   campos reais do sistema.
-2. Para outro tipo de sistema (banco de dados, planilha, SOAP…), crie
-   `server/adapters/<nome>.js` com os mesmos métodos e use `GESTAO_ADAPTER=<nome>`.
-
-O token do sistema de gestão fica apenas no servidor; o navegador do associado nunca o recebe.
-
-## Imagens
-
-Por padrão o site usa as imagens do site atual (`https://amo.tur.br/img/`: logos, foto
-do hero, parceiros). Ao migrar, copie essa pasta para `public/img/` e, em
-`public/assets/js/layout.js`, troque o endereço de `IMG` por `'/img/'`.
-
-## Segurança incluída
-
-Sessão assinada em cookie httpOnly, senhas com scrypt, limite de tentativas de login,
-proteção CSRF por cabeçalho, cabeçalhos de segurança (helmet/CSP), escape de todo
-conteúdo dinâmico e upload restrito a imagens de até 5 MB.
-Em produção use HTTPS e `COOKIE_SECURE=true`.
-
-## Publicação na Vercel
-
-O projeto já vem configurado (`vercel.json` + `api/index.js`): as páginas são servidas
-como arquivos estáticos e a API roda como função serverless. Como o disco da Vercel é
-somente leitura, notícias, imagens enviadas e dados de demonstração ficam no **Vercel Blob**
-(variável `BLOB_READ_WRITE_TOKEN`, criada ao conectar um Blob store ao projeto).
-Variáveis necessárias no projeto: `SESSION_SECRET`, `COOKIE_SECURE=true`, `GESTAO_ADAPTER`,
-`ADMIN_USER`, `ADMIN_PASSWORD_HASH` (e `GESTAO_API_URL`/`GESTAO_API_TOKEN` para o adaptador `rest`).
-
-## Hospedagem própria
-
-Qualquer serviço com Node.js (VPS, Hostinger Node.js, Render, Railway etc.).
-Sem Blob, notícias e uploads ficam em `server/data/noticias.json` e `public/uploads/` — inclua
-ambos no backup.
+## Publicação
+Vercel, projeto `amotur-novo`, sem build (pasta `public/`). Para testar localmente: `npm run dev`.
 
 ## Estrutura
-
 ```
-server/
-  index.js            rotas da API e das páginas
-  auth.js             sessão e senhas
-  noticias.js         armazenamento das notícias
-  adapters/           demo.js · rest.js · contrato.md
-  data/               noticias.json · demo-gestao.json
 public/
-  index.html  noticias.html  noticia.html  associados.html
-  area-do-associado.html  admin.html  404.html
-  assets/css/style.css   assets/js/*.js
+  index.html  noticias.html  noticia.html  associados.html  area-do-associado.html  404.html
+  assets/css/style.css
+  assets/js/  layout.js (conexão, cabeçalho, rodapé)  home.js  noticias.js  noticia.js
+              associados.js  associado.js  pix.js  texto.js
+  vendor/supabase-2.45.4.js
 ```

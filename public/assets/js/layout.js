@@ -1,9 +1,16 @@
 // Layout compartilhado (cabeçalho, rodapé) e utilitários do site AMOTUR.
+// Os dados vêm do mesmo banco do sistema de gestão (amoturapp / app.amo.tur.br).
 (() => {
-  // Imagens institucionais: por padrão usa as do site atual.
-  // Ao migrar, copie a pasta /img do amo.tur.br para public/img e troque por '/img/'.
+  // ── Conexão com o sistema de gestão (Supabase) ──
+  // A chave abaixo é a chave pública do projeto (a mesma usada no app). As regras do banco
+  // só liberam ao visitante: notícias publicadas, diretório de associados e contatos.
+  const SB_URL = 'https://qgrtivsvwbmtxkmyxpad.supabase.co';
+  const SB_KEY = 'sb_publishable_EuBYpPe33tIUrak3oiM_iA_js320XRV';
+  const APP_URL = 'https://app.amo.tur.br';
+  const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { storageKey: 'amotur-site-auth' } });
+
+  // Imagens institucionais (logo, foto do topo): por padrão as do site atual.
   const IMG = window.AMOTUR_IMG || 'https://amo.tur.br/img/';
-  const INSTAGRAM = 'https://www.instagram.com/amo_amontada_ceara/';
   const atual = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 
   const svg = {
@@ -13,12 +20,28 @@
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   };
 
+  // ── utilitários ──
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const safeUrl = (u) => { const s = String(u || '').trim(); return /^(https?:\/\/|\/(?!\/)|#)/i.test(s) ? s : ''; };
+  const digits = (s) => String(s || '').replace(/\D/g, '');
+  const dt = (iso, opts = { day: '2-digit', month: 'short', year: 'numeric' }) => {
+    if (!iso) return '';
+    const d = new Date(iso.length === 10 ? iso + 'T12:00:00' : iso);
+    return d.toLocaleDateString('pt-BR', opts).replace('.', '');
+  };
+  const brl = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const urlInstagram = (v) => { if (!v) return ''; const s = String(v).trim(); return /^https?:\/\//.test(s) ? s : `https://instagram.com/${s.replace(/^@/, '').replace(/^instagram\.com\//, '')}`; };
+  const urlSite = (v) => { if (!v) return ''; const s = String(v).trim(); return /^https?:\/\//.test(s) ? s : `https://${s}`; };
+  const whatsLink = (n) => { const d = digits(n); return d ? `https://wa.me/${d.startsWith('55') ? d : '55' + d}` : ''; };
+
+  // Contatos e dados públicos (aba Configurações do sistema de gestão)
+  const configP = sb.rpc('site_config').then(({ data }) => data || {}).catch(() => ({}));
+
   const links = [
     ['/#sobre', 'Associação'], ['/associados', 'Associados'], ['/#governanca', 'Governança'],
-    ['/#capacitacao', 'Capacitação'], ['/noticias', 'Notícias'],
+    ['/#capacitacao', 'Capacitação'], ['/noticias', 'Notícias'], ['/#contato', 'Contato'],
   ];
-  const logo = (arq, cls = '') =>
-    `<img class="${cls}" data-logo src="${IMG}${arq}" alt="AMOTUR">`;
+  const logo = (arq) => `<img data-logo src="${IMG}${arq}" alt="AMOTUR">`;
   const fixLogos = () => document.querySelectorAll('img[data-logo]').forEach((img) => {
     const fb = () => { const s = document.createElement('span'); s.textContent = 'AMOTUR';
       s.style.cssText = 'font:300 28px Outfit,sans-serif;letter-spacing:.08em;color:#faf8f4;display:inline-block'; img.replaceWith(s); };
@@ -35,9 +58,9 @@
           ${links.map(([h, t]) => `<a href="${h}" class="${atual === h ? 'on' : ''}">${t}</a>`).join('')}
         </nav>
         <div class="acts">
-          <a class="ico-btn" href="${INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram">${svg.ig}</a>
+          <a class="ico-btn hidden" id="hdr-ig" target="_blank" rel="noopener" aria-label="Instagram">${svg.ig}</a>
           <a class="ico-btn" href="/area-do-associado" aria-label="Área do associado" title="Área do associado">${svg.user}</a>
-          <a class="btn btn-primary btn-sm" href="/#associe-se">Associe-se</a>
+          <a class="btn btn-primary btn-sm" href="${APP_URL}/filiacao" data-filiacao>Associe-se</a>
           <button class="menu-tg" aria-label="Abrir menu" aria-controls="nav" aria-expanded="false">${svg.menu}</button>
         </div>
       </div>
@@ -52,49 +75,50 @@
   const ftr = document.getElementById('ftr');
   if (ftr) {
     ftr.outerHTML = `
-    <footer class="ftr">
+    <footer class="ftr" id="rodape">
       <div class="wrap">
         <div class="cols">
           <div>${logo('amotur-logo-footer.png')}
-            <p>Associação de Turismo de Amontada — unindo o trade turístico para um destino rentável, sustentável e com identidade.</p>
+            <p id="ftr-nome">Associação de Turismo de Amontada — unindo o trade turístico para um destino rentável, sustentável e com identidade.</p>
           </div>
-          <div><h4>Destino</h4><ul>${links.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
+          <div><h4>Destino</h4><ul>${links.slice(0, 5).map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
           <div><h4>Associado</h4><ul>
             <li><a href="/area-do-associado">Área do associado</a></li>
-            <li><a href="/#associe-se">Quero me associar</a></li>
-            <li><a href="/associados">Diretório de associados</a></li></ul></div>
-          <div><h4>Institucional</h4><ul>
-            <li><a href="/noticias">Notícias</a></li><li><a href="/#capacitacao">Capacitação</a></li>
-            <li><a href="/#governanca">COMTUR</a></li><li><a href="https://amo.tur.br/contato/">Contato</a></li>
-            <li><a href="${INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+            <li><a href="${APP_URL}/filiacao" data-filiacao>Quero me associar</a></li>
+            <li><a href="/associados">Diretório de associados</a></li>
+            <li><a href="${APP_URL}" target="_blank" rel="noopener">Sistema de gestão</a></li></ul></div>
+          <div><h4>Contato</h4><ul id="ftr-contato"><li>Amontada · Ceará</li></ul></div>
         </div>
-        <div class="bottom"><span>Copyright © ${new Date().getFullYear()} AMOTUR. Todos os direitos reservados.</span><span>Amontada · Ceará · Brasil</span></div>
+        <div class="bottom"><span>Copyright © ${new Date().getFullYear()} AMOTUR. Todos os direitos reservados.</span><span id="ftr-cnpj">Amontada · Ceará · Brasil</span></div>
       </div>
     </footer>`;
   }
-
   fixLogos();
 
-  // ── utilitários ──
-  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const safeUrl = (u) => { const s = String(u || ''); return /^(https?:\/\/|\/(?!\/)|#)/i.test(s) ? s : ''; };
-  const dt = (iso, opts = { day: '2-digit', month: 'short', year: 'numeric' }) => {
-    if (!iso) return '';
-    const d = new Date(iso.length === 10 ? iso + 'T12:00:00' : iso);
-    return d.toLocaleDateString('pt-BR', opts).replace('.', '');
-  };
-  const brl = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-
-  async function api(url, { method = 'GET', body, form } = {}) {
-    const res = await fetch(url, {
-      method, credentials: 'same-origin',
-      headers: { 'X-Requested-With': 'amotur', ...(body ? { 'Content-Type': 'application/json' } : {}) },
-      body: form || (body ? JSON.stringify(body) : undefined),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw Object.assign(new Error(data.erro || 'Não foi possível concluir.'), { status: res.status });
-    return data;
+  // Lista de contatos (rodapé e seção Contato da página inicial)
+  function contatosHtml(c, { icones = false } = {}) {
+    const itens = [
+      c.whatsapp && ['WhatsApp', `<a href="${whatsLink(c.whatsapp)}" target="_blank" rel="noopener">${esc(c.whatsapp)}</a>`],
+      c.telefone && ['Telefone', `<a href="tel:+55${digits(c.telefone)}">${esc(c.telefone)}</a>`],
+      c.email && ['E-mail', `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`],
+      c.endereco && ['Endereço', esc(c.endereco)],
+      c.horario && ['Atendimento', esc(c.horario)],
+      c.instagram && ['Instagram', `<a href="${esc(urlInstagram(c.instagram))}" target="_blank" rel="noopener">${esc(String(c.instagram).replace(/^https?:\/\/(www\.)?instagram\.com\//, '@').replace(/\/$/, ''))}</a>`],
+      c.facebook && ['Facebook', `<a href="${esc(urlSite(c.facebook))}" target="_blank" rel="noopener">Facebook</a>`],
+    ].filter(Boolean);
+    return itens.map(([r, v]) => icones ? `<div class="ct"><span>${r}</span><b>${v}</b></div>` : `<li><small style="opacity:.6">${r}</small><br>${v}</li>`).join('');
   }
+
+  configP.then((c) => {
+    const ul = document.getElementById('ftr-contato');
+    const html = contatosHtml(c);
+    if (ul && html) ul.innerHTML = html + (c.cidade ? `<li>${esc(c.cidade)} · Ceará</li>` : '');
+    const cn = document.getElementById('ftr-cnpj');
+    if (cn && c.cnpj) cn.textContent = `CNPJ ${digits(c.cnpj).replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/, '$1.$2.$3/$4-$5')} · ${c.cidade || 'Amontada'} · Ceará`;
+    const ig = document.getElementById('hdr-ig');
+    if (ig && c.instagram) { ig.href = urlInstagram(c.instagram); ig.classList.remove('hidden'); }
+    if (c.filiacao_aberta === false) document.querySelectorAll('[data-filiacao]').forEach((a) => { a.href = '/#contato'; });
+  });
 
   function toast(msg) {
     let t = document.querySelector('.toast');
@@ -116,6 +140,9 @@
         <h3>${esc(n.titulo)}</h3><p>${esc(n.resumo)}</p><span class="more">Ler notícia →</span></div></a>`;
   }
 
-  window.AMOTUR = { IMG, svg, esc, safeUrl, dt, brl, api, toast, reveal, newsCard };
+  // Colunas das notícias para listagens (sem o texto completo)
+  const NOTICIA_RESUMO = 'id,slug,titulo,resumo,categoria,autor,data,imagem,destaque';
+
+  window.AMOTUR = { sb, APP_URL, IMG, svg, esc, safeUrl, digits, dt, brl, urlInstagram, urlSite, whatsLink, configP, contatosHtml, toast, reveal, newsCard, NOTICIA_RESUMO };
   document.addEventListener('DOMContentLoaded', () => reveal());
 })();

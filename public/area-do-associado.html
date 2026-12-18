@@ -17,12 +17,12 @@
     <div>
       <span class="eyebrow">Área do associado</span>
       <h1>Sua associação,<br><b>em um só lugar.</b></h1>
-      <p>Acesso exclusivo para empresas associadas à AMOTUR, com dados direto do sistema de gestão da associação.</p>
+      <p>Use o mesmo acesso do sistema de gestão da AMOTUR: seu CPF ou CNPJ e sua senha.</p>
       <ul>
-        <li>Situação cadastral e carteirinha digital</li>
-        <li>Mensalidades, boletos e PIX</li>
-        <li>Assembleias, capacitações e inscrições</li>
-        <li>Atas, estatuto e prestação de contas</li>
+        <li>Situação na associação e carteirinha digital</li>
+        <li>Mensalidades com Pix, boleto ou cartão</li>
+        <li>Agenda de ações e reuniões</li>
+        <li>Acesso direto ao sistema completo</li>
       </ul>
     </div>
   </aside>
@@ -30,14 +30,28 @@
     <form id="f-login" novalidate>
       <span class="tag">Acesso restrito</span>
       <h2>Entrar</h2>
-      <p class="sub">Use o e-mail ou CNPJ cadastrado na AMOTUR.</p>
+      <p class="sub">Mesmo login do sistema de gestão (app.amo.tur.br).</p>
       <div class="alert err hidden" id="login-err" role="alert"></div>
-      <div class="field"><label for="login">E-mail ou CNPJ</label><input id="login" name="login" autocomplete="username" required></div>
+      <div class="field"><label for="login">CPF ou CNPJ</label><input id="login" name="login" inputmode="numeric" autocomplete="username" required></div>
       <div class="field"><label for="senha">Senha</label><input id="senha" name="senha" type="password" autocomplete="current-password" required></div>
       <button class="btn btn-primary" type="submit">Acessar minha área</button>
-      <p class="help">Esqueceu a senha ou ainda não tem acesso?<br><a href="https://amo.tur.br/contato/">Fale com a secretaria da AMOTUR</a></p>
+      <p class="help">Esqueceu a senha ou ainda não tem acesso?<br><a href="/#contato">Fale com a secretaria da AMOTUR</a></p>
     </form>
   </div>
+</div>
+
+<!-- Troca obrigatória de senha (primeiro acesso com senha provisória) -->
+<div class="auth-form hidden" id="v-senha" style="min-height:100vh;padding-top:calc(var(--hdr) + 40px)">
+  <form id="f-senha">
+    <span class="tag">Primeiro acesso</span>
+    <h2>Crie sua senha</h2>
+    <p class="sub">Você entrou com uma senha provisória. Defina uma senha pessoal para continuar — ela vale também no sistema de gestão.</p>
+    <div class="alert err hidden" id="senha-err" role="alert"></div>
+    <div class="field"><label for="s1">Nova senha (mínimo 8 caracteres)</label><input id="s1" type="password" minlength="8" autocomplete="new-password" required></div>
+    <div class="field"><label for="s2">Repita a nova senha</label><input id="s2" type="password" minlength="8" autocomplete="new-password" required></div>
+    <button class="btn btn-primary" type="submit">Salvar senha</button>
+    <p class="help"><a href="#" id="sair-senha">Sair</a></p>
+  </form>
 </div>
 
 <!-- Painel -->
@@ -49,8 +63,9 @@
         <h1 id="p-nome">—</h1>
         <div class="meta" id="p-meta"></div>
       </div>
-      <div style="display:flex;gap:10px;align-items:center">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
         <span class="status" id="p-status"></span>
+        <a class="btn btn-ghost btn-sm" id="abrir-app" target="_blank" rel="noopener">Sistema completo</a>
         <button class="btn btn-ghost btn-sm" id="sair">Sair</button>
       </div>
     </div>
@@ -58,9 +73,8 @@
   <div class="wrap dash-body">
     <div class="tabs" role="tablist" id="tabs">
       <button class="on" data-tab="geral" role="tab">Visão geral</button>
-      <button data-tab="financeiro" role="tab">Financeiro</button>
-      <button data-tab="eventos" role="tab">Eventos</button>
-      <button data-tab="documentos" role="tab">Documentos</button>
+      <button data-tab="financeiro" role="tab">Mensalidades</button>
+      <button data-tab="agenda" role="tab">Agenda</button>
       <button data-tab="dados" role="tab">Meus dados</button>
       <button data-tab="carteira" role="tab">Carteirinha</button>
     </div>
@@ -69,7 +83,9 @@
 </div>
 
 <div id="ftr"></div>
+<script src="/vendor/supabase-2.45.4.js"></script>
 <script src="/assets/js/layout.js"></script>
+<script src="/assets/js/pix.js"></script>
 <script src="/assets/js/associado.js"></script>
 </body>
 </html>

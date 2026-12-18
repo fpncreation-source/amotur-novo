@@ -299,3 +299,13 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
   #idcard,#idcard *{visibility:visible}
   #idcard{position:absolute;left:0;top:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none}
 }
+
+/* contatos (seção da página inicial) */
+.contatos{grid-template-columns:1fr 1fr}
+.contatos .ct{padding-left:14px;position:relative}
+.contatos .ct span{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted)}
+.contatos .ct b{font:500 15px var(--f-head);word-break:break-word}
+.contatos .ct a{color:var(--c-steel)}
+.contatos .ct a:hover{text-decoration:underline}
+.ftr li small{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+@media (max-width:620px){.contatos{grid-template-columns:1fr}}

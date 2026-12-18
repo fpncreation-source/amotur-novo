@@ -2,15 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "buildCommand": "",
+  "installCommand": "",
   "outputDirectory": "public",
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index" },
     { "source": "/noticias/:slug", "destination": "/noticia" }
   ],
-  "functions": {
-    "api/index.js": { "includeFiles": "server/**", "maxDuration": 15 }
-  },
   "headers": [
     {
       "source": "/(.*)",
@@ -19,9 +16,9 @@
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
         { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" },
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'" }
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self' https://qgrtivsvwbmtxkmyxpad.supabase.co wss://qgrtivsvwbmtxkmyxpad.supabase.co; frame-ancestors 'self'; base-uri 'self'; form-action 'self'" }
       ]
     },
-    { "source": "/(area-do-associado|admin)", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }
+    { "source": "/area-do-associado", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }
   ]
 }

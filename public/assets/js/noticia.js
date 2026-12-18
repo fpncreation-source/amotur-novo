@@ -1,9 +1,15 @@
 (() => {
-  const { esc, safeUrl, dt, api, reveal, newsCard, formatar } = window.AMOTUR;
+  const { sb, esc, safeUrl, dt, reveal, newsCard, formatar, toast, NOTICIA_RESUMO } = window.AMOTUR;
   const slug = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || '');
   const $art = document.getElementById('art');
 
-  api('/api/noticias/' + encodeURIComponent(slug)).then((n) => {
+  const naoEncontrada = () => {
+    document.getElementById('titulo').textContent = 'Notícia não encontrada';
+    $art.innerHTML = '<p class="empty" style="padding-top:40px">Ela pode ter sido removida. <a href="/noticias" style="color:var(--c-accent)">Ver todas as notícias</a></p>';
+  };
+
+  sb.from('noticias').select('*').eq('slug', slug).eq('publicado', true).maybeSingle().then(async ({ data: n, error }) => {
+    if (error || !n) return naoEncontrada();
     document.title = `${n.titulo} – AMOTUR`;
     const md = document.createElement('meta'); md.name = 'description'; md.content = n.resumo || ''; document.head.append(md);
     document.getElementById('titulo').textContent = n.titulo;
@@ -16,16 +22,11 @@
       <div class="share">Compartilhar:
         <a class="btn btn-line btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(n.titulo + ' ' + location.href)}">WhatsApp</a>
         <button class="btn btn-line btn-sm" id="copiar">Copiar link</button></div>`;
-    document.getElementById('copiar').onclick = () => navigator.clipboard.writeText(location.href).then(() => window.AMOTUR.toast('Link copiado'));
+    document.getElementById('copiar').onclick = () => navigator.clipboard.writeText(location.href).then(() => toast('Link copiado'));
 
-    return api('/api/noticias?porPagina=4').then(({ itens }) => {
-      const outras = itens.filter((x) => x.slug !== n.slug).slice(0, 3);
-      if (!outras.length) return;
-      document.getElementById('outras').innerHTML = outras.map((x) => newsCard(x)).join('');
-      document.getElementById('mais').hidden = false; reveal();
-    });
-  }).catch(() => {
-    document.getElementById('titulo').textContent = 'Notícia não encontrada';
-    $art.innerHTML = '<p class="empty" style="padding-top:40px">Ela pode ter sido removida. <a href="/noticias" style="color:var(--c-accent)">Ver todas as notícias</a></p>';
-  });
+    const { data: outras } = await sb.from('noticias').select(NOTICIA_RESUMO).eq('publicado', true).neq('id', n.id).order('data', { ascending: false }).limit(3);
+    if (!outras || !outras.length) return;
+    document.getElementById('outras').innerHTML = outras.map((x) => newsCard(x)).join('');
+    document.getElementById('mais').hidden = false; reveal();
+  }).catch(naoEncontrada);
 })();
