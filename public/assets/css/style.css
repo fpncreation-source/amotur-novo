@@ -319,3 +319,5 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .logo-assoc{width:112px;height:112px;flex:none;object-fit:contain;background:#fff;border:1px solid var(--c-border);border-radius:8px;padding:6px}
 .logo-ini{display:grid;place-items:center;background:var(--c-navy);color:var(--c-white);border:0;font:600 34px var(--f-head);letter-spacing:.02em}
 @media (max-width:620px){.mcard{width:150px;height:150px}.mcard img{width:118px;height:118px}.logo-assoc{width:88px;height:88px}.logo-ini{font-size:26px}}
+.ftr .dev a{color:var(--c-white);text-decoration:underline;text-underline-offset:3px}
+.ftr .dev a:hover{color:var(--c-accent-lt)}

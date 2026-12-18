@@ -89,7 +89,7 @@
             <li><a href="${APP_URL}" target="_blank" rel="noopener">Sistema de gestão</a></li></ul></div>
           <div><h4>Contato</h4><ul id="ftr-contato"><li>Amontada · Ceará</li></ul></div>
         </div>
-        <div class="bottom"><span>Copyright © ${new Date().getFullYear()} AMOTUR. Todos os direitos reservados.</span><span id="ftr-cnpj">Amontada · Ceará · Brasil</span></div>
+        <div class="bottom"><span>Copyright © ${new Date().getFullYear()} AMOTUR. Todos os direitos reservados.</span><span id="ftr-cnpj">Amontada · Ceará · Brasil</span><span class="dev">Desenvolvimento <a href="https://www.fpncreation.com" target="_blank" rel="noopener">Fpncreation Soluções</a></span></div>
       </div>
     </footer>`;
   }
