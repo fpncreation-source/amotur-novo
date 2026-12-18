@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notícias – AMOTUR</title>
+<meta name="description" content="Notícias da AMOTUR e do turismo em Amontada, Ceará.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<div id="hdr"></div>
+<header class="phero">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Início</a> / Notícias</div>
+    <h1>Notícias da <b>AMOTUR</b></h1>
+    <p>Ações da associação, oportunidades para o trade e tendências do turismo em Amontada.</p>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="wrap">
+      <div class="toolbar">
+        <div class="chips" id="chips"><button class="chip on" data-cat="">Todas</button></div>
+        <form class="search" id="busca" role="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="sr-only" for="q">Buscar notícias</label>
+          <input id="q" type="search" placeholder="Buscar notícias">
+        </form>
+      </div>
+      <div class="news-grid" id="lista"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+      <nav class="pager" id="pager" aria-label="Paginação"></nav>
+    </div>
+  </section>
+</main>
+<div id="ftr"></div>
+<script src="/assets/js/layout.js"></script>
+<script src="/assets/js/noticias.js"></script>
+</body>
+</html>

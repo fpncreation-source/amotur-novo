@@ -1,0 +1,23 @@
+{
+  "name": "amotur-site",
+  "version": "1.0.0",
+  "description": "Site da AMOTUR com área do associado integrada ao sistema de gestão e área de notícias dinâmica",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "hash-senha": "node server/tools/hash-senha.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.4.1",
+    "helmet": "^8.0.0",
+    "multer": "^1.4.5-lts.1"
+  }
+}

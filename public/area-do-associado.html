@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Área do Associado – AMOTUR</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<div id="hdr"></div>
+
+<!-- Login -->
+<div class="auth-wrap hidden" id="v-login">
+  <aside class="auth-side" id="auth-side">
+    <div>
+      <span class="eyebrow">Área do associado</span>
+      <h1>Sua associação,<br><b>em um só lugar.</b></h1>
+      <p>Acesso exclusivo para empresas associadas à AMOTUR, com dados direto do sistema de gestão da associação.</p>
+      <ul>
+        <li>Situação cadastral e carteirinha digital</li>
+        <li>Mensalidades, boletos e PIX</li>
+        <li>Assembleias, capacitações e inscrições</li>
+        <li>Atas, estatuto e prestação de contas</li>
+      </ul>
+    </div>
+  </aside>
+  <div class="auth-form">
+    <form id="f-login" novalidate>
+      <span class="tag">Acesso restrito</span>
+      <h2>Entrar</h2>
+      <p class="sub">Use o e-mail ou CNPJ cadastrado na AMOTUR.</p>
+      <div class="alert err hidden" id="login-err" role="alert"></div>
+      <div class="field"><label for="login">E-mail ou CNPJ</label><input id="login" name="login" autocomplete="username" required></div>
+      <div class="field"><label for="senha">Senha</label><input id="senha" name="senha" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-primary" type="submit">Acessar minha área</button>
+      <p class="help">Esqueceu a senha ou ainda não tem acesso?<br><a href="https://amo.tur.br/contato/">Fale com a secretaria da AMOTUR</a></p>
+    </form>
+  </div>
+</div>
+
+<!-- Painel -->
+<div class="dash hidden" id="v-painel">
+  <div class="dash-top">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Área do associado</span>
+        <h1 id="p-nome">—</h1>
+        <div class="meta" id="p-meta"></div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <span class="status" id="p-status"></span>
+        <button class="btn btn-ghost btn-sm" id="sair">Sair</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap dash-body">
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="on" data-tab="geral" role="tab">Visão geral</button>
+      <button data-tab="financeiro" role="tab">Financeiro</button>
+      <button data-tab="eventos" role="tab">Eventos</button>
+      <button data-tab="documentos" role="tab">Documentos</button>
+      <button data-tab="dados" role="tab">Meus dados</button>
+      <button data-tab="carteira" role="tab">Carteirinha</button>
+    </div>
+    <div id="painel"><div class="grid3"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div></div>
+  </div>
+</div>
+
+<div id="ftr"></div>
+<script src="/assets/js/layout.js"></script>
+<script src="/assets/js/associado.js"></script>
+</body>
+</html>

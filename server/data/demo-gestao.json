@@ -1,0 +1,186 @@
+{
+  "_aviso": "DADOS FICTÍCIOS para demonstração. Com GESTAO_ADAPTER=rest este arquivo não é usado.",
+  "associados": [
+    {
+      "id": "A-0042",
+      "login": "demo@amotur.com.br",
+      "senhaHash": "scrypt$0492edd086de821666eaa94367acfdf4$a53d99244c8d2496f148a67a7397155108e6faa4e44b6184a03bb84d11be89bb6ff0736c5fd24f4f1d6b32098fd8e6f45dff75094d63f0de3c4c1ed6c052eddb",
+      "razaoSocial": "Pousada Brisa do Mar Ltda (demo)",
+      "nomeFantasia": "Pousada Brisa do Mar",
+      "cnpj": "00.000.000/0001-00",
+      "categoria": "Hospedagem",
+      "localidade": "Icaraí de Amontada",
+      "responsavel": "Maria Exemplo",
+      "email": "demo@amotur.com.br",
+      "telefone": "(88) 90000-0000",
+      "site": "https://exemplo.com.br",
+      "instagram": "@exemplo",
+      "situacao": "adimplente",
+      "associadoDesde": "2019-04-12",
+      "validadeCarteira": "2027-03-31",
+      "plano": "Associado Pleno"
+    }
+  ],
+  "mensalidades": {
+    "A-0042": [
+      {
+        "id": "M-2026-12",
+        "competencia": "12/2026",
+        "vencimento": "2026-12-20",
+        "valor": 150,
+        "status": "aberto",
+        "linkPagamento": "#",
+        "pix": "00020126580014br.gov.bcb.pix0136exemplo-chave-pix-amotur5204000053039865406150.005802BR5906AMOTUR6008AMONTADA62070503***6304ABCD"
+      },
+      {
+        "id": "M-2026-11",
+        "competencia": "11/2026",
+        "vencimento": "2026-11-20",
+        "valor": 150,
+        "status": "pago",
+        "pagoEm": "2026-11-18"
+      },
+      {
+        "id": "M-2026-10",
+        "competencia": "10/2026",
+        "vencimento": "2026-10-20",
+        "valor": 150,
+        "status": "pago",
+        "pagoEm": "2026-10-15"
+      },
+      {
+        "id": "M-2026-09",
+        "competencia": "09/2026",
+        "vencimento": "2026-09-20",
+        "valor": 150,
+        "status": "pago",
+        "pagoEm": "2026-09-19"
+      },
+      {
+        "id": "M-2026-08",
+        "competencia": "08/2026",
+        "vencimento": "2026-08-20",
+        "valor": 150,
+        "status": "pago",
+        "pagoEm": "2026-08-20"
+      }
+    ]
+  },
+  "documentos": [
+    {
+      "id": "D1",
+      "titulo": "Estatuto Social da AMOTUR",
+      "tipo": "Estatuto",
+      "data": "2018-06-01",
+      "url": "#"
+    },
+    {
+      "id": "D2",
+      "titulo": "Ata da Assembleia Geral — Novembro/2026",
+      "tipo": "Ata",
+      "data": "2026-11-28",
+      "url": "#"
+    },
+    {
+      "id": "D3",
+      "titulo": "Prestação de contas — 3º trimestre 2026",
+      "tipo": "Financeiro",
+      "data": "2026-10-30",
+      "url": "#"
+    },
+    {
+      "id": "D4",
+      "titulo": "Regimento interno",
+      "tipo": "Regimento",
+      "data": "2022-03-10",
+      "url": "#"
+    }
+  ],
+  "eventos": [
+    {
+      "id": "E1",
+      "titulo": "Assembleia Geral Ordinária",
+      "data": "2027-01-22T18:30:00-03:00",
+      "local": "Sede da AMOTUR — Amontada",
+      "tipo": "Assembleia",
+      "vagas": 80,
+      "inscritos": [
+        "A-0042"
+      ]
+    },
+    {
+      "id": "E2",
+      "titulo": "Capacitação: Atendimento ao turista estrangeiro",
+      "data": "2027-02-05T09:00:00-03:00",
+      "local": "Icaraí de Amontada",
+      "tipo": "Capacitação",
+      "vagas": 30,
+      "inscritos": []
+    },
+    {
+      "id": "E3",
+      "titulo": "FamTour com operadores parceiros",
+      "data": "2027-03-12T08:00:00-03:00",
+      "local": "Roteiro Amontada",
+      "tipo": "Promoção",
+      "vagas": 15,
+      "inscritos": []
+    }
+  ],
+  "comunicados": [
+    {
+      "id": "C1",
+      "data": "2026-12-10",
+      "titulo": "Calendário de reuniões 2027",
+      "texto": "O calendário de reuniões ordinárias de 2027 já está disponível em Documentos."
+    },
+    {
+      "id": "C2",
+      "data": "2026-11-29",
+      "titulo": "Resultado da Assembleia de novembro",
+      "texto": "A ata com as deliberações foi publicada. Confira em Documentos."
+    }
+  ],
+  "diretorio": [
+    {
+      "nome": "Pousada Brisa do Mar",
+      "categoria": "Hospedagem",
+      "localidade": "Icaraí de Amontada"
+    },
+    {
+      "nome": "Restaurante Maré Alta",
+      "categoria": "Gastronomia",
+      "localidade": "Icaraí de Amontada"
+    },
+    {
+      "nome": "Kite Ventos Tour",
+      "categoria": "Passeios",
+      "localidade": "Moitas"
+    },
+    {
+      "nome": "Transfer Costa Oeste",
+      "categoria": "Transporte",
+      "localidade": "Amontada"
+    },
+    {
+      "nome": "Hotel Dunas Douradas",
+      "categoria": "Hospedagem",
+      "localidade": "Moitas"
+    },
+    {
+      "nome": "Foto Sol Poente",
+      "categoria": "Fotografia",
+      "localidade": "Icaraí de Amontada"
+    },
+    {
+      "nome": "Buggy Caju",
+      "categoria": "Passeios",
+      "localidade": "Caetanos"
+    },
+    {
+      "nome": "Imobiliária Litoral",
+      "categoria": "Imóveis",
+      "localidade": "Amontada"
+    }
+  ]
+}
