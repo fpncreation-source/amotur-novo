@@ -1,11 +1,12 @@
 // Sessão assinada (HMAC-SHA256) em cookie httpOnly — sem dependências externas.
 const crypto = require('crypto');
 
-const SECRET = process.env.SESSION_SECRET || 'dev-secret';
+const SECRET = process.env.SESSION_SECRET || (process.env.VERCEL || process.env.NODE_ENV === 'production' ? null : 'dev-secret');
+const semSegredo = () => Object.assign(new Error('Login indisponível: defina a variável SESSION_SECRET no servidor.'), { status: 503 });
 const HOURS = Number(process.env.SESSION_HOURS || 8);
 
 const b64 = (s) => Buffer.from(s).toString('base64url');
-const sign = (data) => crypto.createHmac('sha256', SECRET).update(data).digest('base64url');
+const sign = (data) => { if (!SECRET) throw semSegredo(); return crypto.createHmac('sha256', SECRET).update(data).digest('base64url'); };
 
 function createToken(payload) {
   const body = b64(JSON.stringify({ ...payload, exp: Date.now() + HOURS * 3600e3 }));
@@ -13,7 +14,7 @@ function createToken(payload) {
 }
 
 function readToken(token) {
-  if (!token || !token.includes('.')) return null;
+  if (!token || !token.includes('.') || !SECRET) return null;
   const [body, sig] = token.split('.');
   const expected = sign(body);
   if (sig.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) return null;
