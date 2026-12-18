@@ -309,3 +309,13 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px}
 .contatos .ct a:hover{text-decoration:underline}
 .ftr li small{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
 @media (max-width:620px){.contatos{grid-template-columns:1fr}}
+
+/* logotipos dos associados: quadrados e em tamanho de leitura */
+.mcard{width:200px;height:200px;padding:16px}
+.mcard img{width:160px;height:160px;object-fit:contain}
+.mcard .ini{width:88px;height:88px;border-radius:8px;font-size:30px;margin-bottom:10px}
+.mcard b{font-size:13px}
+.assoc-card{display:flex;gap:18px;align-items:center}
+.logo-assoc{width:112px;height:112px;flex:none;object-fit:contain;background:#fff;border:1px solid var(--c-border);border-radius:8px;padding:6px}
+.logo-ini{display:grid;place-items:center;background:var(--c-navy);color:var(--c-white);border:0;font:600 34px var(--f-head);letter-spacing:.02em}
+@media (max-width:620px){.mcard{width:150px;height:150px}.mcard img{width:118px;height:118px}.logo-assoc{width:88px;height:88px}.logo-ini{font-size:26px}}

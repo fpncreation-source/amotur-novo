@@ -7,9 +7,9 @@
   function render() {
     $c.querySelectorAll('.chip').forEach((b) => b.classList.toggle('on', b.dataset.cat === cat));
     const l = todos.filter((a) => (!cat || a.segmento === cat) && (!q || (a.nome + ' ' + (a.localidade || '') + ' ' + (a.segmento || '')).toLowerCase().includes(q)));
-    $l.innerHTML = l.length ? l.map((a) => `<div class="card rv" style="display:flex;gap:16px;align-items:center">
-        ${safeUrl(a.logo_url) ? `<img src="${esc(safeUrl(a.logo_url))}" alt="" loading="lazy" style="width:56px;height:56px;object-fit:contain;border-radius:50%;background:#fff;flex:none">`
-          : `<div class="ini" style="width:56px;height:56px;border-radius:50%;background:var(--c-navy);color:var(--c-white);display:grid;place-items:center;font:600 18px var(--f-head);flex:none">${esc(ini(a.nome))}</div>`}
+    $l.innerHTML = l.length ? l.map((a) => `<div class="card rv assoc-card">
+        ${safeUrl(a.logo_url) ? `<img class="logo-assoc" src="${esc(safeUrl(a.logo_url))}" alt="Logotipo ${esc(a.nome)}" loading="lazy">`
+          : `<div class="logo-assoc logo-ini" aria-hidden="true">${esc(ini(a.nome))}</div>`}
         <div style="min-width:0"><div style="font:600 16px var(--f-head)">${esc(a.nome)}</div>
           <div style="font-size:12.5px;color:var(--c-muted)">${esc(a.segmento || 'Associado')} · ${esc(a.localidade || 'Amontada')}</div>
           ${[a.website && `<a href="${esc(urlSite(a.website))}" target="_blank" rel="noopener" style="font-size:12px;color:var(--c-accent)">site</a>`,

@@ -24,7 +24,7 @@
     if (error || !lista || !lista.length) return document.getElementById('associados-home').classList.add('hidden');
     const ini = (n) => n.split(/\s+/).filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || n[0].toUpperCase();
     const card = (a) => `<div class="mcard">${safeUrl(a.logo_url)
-      ? `<img src="${esc(safeUrl(a.logo_url))}" alt="${esc(a.nome)}" loading="lazy" style="max-height:80px;max-width:120px;object-fit:contain">`
+      ? `<img src="${esc(safeUrl(a.logo_url))}" alt="Logotipo ${esc(a.nome)}" title="${esc(a.nome)}" loading="lazy">`
       : `<div><div class="ini">${esc(ini(a.nome))}</div><b>${esc(a.nome)}</b><small>${esc(a.segmento || '')}</small></div>`}</div>`;
     const embaralhado = [...lista].sort(() => Math.random() - 0.5).slice(0, 24);
     const html = embaralhado.map(card).join('');
