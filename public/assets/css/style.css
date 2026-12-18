@@ -144,7 +144,7 @@ section{padding:96px 0}
 .cta p{color:rgba(250,248,244,.7);max-width:52ch;margin:0 auto 30px}
 .cta .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .partners{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-top:60px;padding-top:40px;border-top:1px solid rgba(250,248,244,.12);align-items:center}
-.partners img{height:42px;width:auto;opacity:.85;filter:brightness(0) invert(1)}
+.partners img{height:64px;width:auto;background:#fff;border-radius:8px;padding:6px 10px;opacity:.95}
 
 /* footer */
 .ftr{background:#0a1a33;color:rgba(250,248,244,.66);padding:70px 0 28px;font-size:13.5px}
