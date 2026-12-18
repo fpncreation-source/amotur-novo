@@ -8,6 +8,8 @@ const DATA = path.join(__dirname, 'data');
 const UPLOADS = path.join(__dirname, '..', 'public', 'uploads');
 const usaBlob = !!process.env.BLOB_READ_WRITE_TOKEN;
 const memoria = new Map(); // cache por instância (evita ler dado antigo logo após gravar)
+const semArmazenamento = () => Object.assign(new Error(
+  'Armazenamento não configurado: conecte um Blob store ao projeto na Vercel (Storage → Blob) e publique novamente.'), { status: 503 });
 
 async function lerJSON(nome) {
   if (memoria.has(nome)) return structuredClone(memoria.get(nome));
@@ -29,7 +31,7 @@ async function lerJSON(nome) {
 }
 
 async function gravarJSON(nome, dados) {
-  memoria.set(nome, structuredClone(dados));
+  if (process.env.VERCEL && !usaBlob) throw semArmazenamento();
   const json = JSON.stringify(dados, null, 2);
   if (usaBlob) {
     const { put } = require('@vercel/blob');
@@ -37,14 +39,16 @@ async function gravarJSON(nome, dados) {
       access: 'public', addRandomSuffix: false, allowOverwrite: true,
       contentType: 'application/json', cacheControlMaxAge: 60,
     });
-    return;
+  } else {
+    const arq = path.join(DATA, `${nome}.json`);
+    fs.writeFileSync(arq + '.tmp', json);
+    fs.renameSync(arq + '.tmp', arq);
   }
-  const arq = path.join(DATA, `${nome}.json`);
-  fs.writeFileSync(arq + '.tmp', json);
-  fs.renameSync(arq + '.tmp', arq);
+  memoria.set(nome, structuredClone(dados));
 }
 
 async function salvarImagem(buffer, nomeArquivo, contentType) {
+  if (process.env.VERCEL && !usaBlob) throw semArmazenamento();
   if (usaBlob) {
     const { put } = require('@vercel/blob');
     const b = await put(`uploads/${nomeArquivo}`, buffer, { access: 'public', contentType, addRandomSuffix: false });
